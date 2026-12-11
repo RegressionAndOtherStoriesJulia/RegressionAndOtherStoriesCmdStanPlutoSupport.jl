@@ -119,6 +119,8 @@ Pull requests are also welcome.
 1. Removed `armm_datadir` (there are no ARMM datasets).
 2. Removed the notebook reset functions `reset_notebook!` and `reset_selected_notebooks_in_notebooks_df!`.
 3. `healthdata.csv` now matches the data in ROS-Examples: the most recent values, and "Slovakia" instead of "Slovak Republic".
+4. Added the data for figures 2.10 to 2.12 of ROS: `Congress/congress_swings.csv` and
+   `AgePeriodCohort/white_nonhisp_death_rates_by_sex.csv` (made by `scripts/congress.jl` and `scripts/deathrates.jl`).
 
 ### Version 0.1.0
 

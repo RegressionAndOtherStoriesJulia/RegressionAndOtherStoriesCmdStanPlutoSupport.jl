@@ -106,16 +106,6 @@ hdi = CSV.read(ros_data("HDI", "hdi.dat"), DataFrame; delim=" ")
 
 `fit_summary` uses CmdStan's column names, such as `Mean` and `StdDev`.
 
-## Notebook maintenance
-
-`reset_notebook!` and `reset_selected_notebooks_in_notebooks_df!` (not exported) reset Pluto notebooks:
-
-1. They remove the Project and Manifest sections from a notebook.
-2. With `reset_activate=true` (the default) they comment out lines with `Pkg.activate(...)`.
-3. With `reset_activate=false, set_activate=true` they enable those lines again.
-
-The maintenance notebook in RegressionAndOtherStoriesCmdStanPluto shows how to use them.
-
 ## Issues, comments and questions
 
 Please file issues, comments and questions
@@ -127,7 +117,8 @@ Pull requests are also welcome.
 ### Version 0.2.0
 
 1. Removed `armm_datadir` (there are no ARMM datasets).
-2. `healthdata.csv` now matches the data in ROS-Examples: the most recent values, and "Slovakia" instead of "Slovak Republic".
+2. Removed the notebook reset functions `reset_notebook!` and `reset_selected_notebooks_in_notebooks_df!`.
+3. `healthdata.csv` now matches the data in ROS-Examples: the most recent values, and "Slovakia" instead of "Slovak Republic".
 
 ### Version 0.1.0
 

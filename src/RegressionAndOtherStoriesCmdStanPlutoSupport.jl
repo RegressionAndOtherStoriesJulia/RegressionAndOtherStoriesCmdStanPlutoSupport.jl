@@ -190,7 +190,6 @@ include("PlottingSupport/pairplot.jl")
 include("Stan/plotting.jl")
 include("CausalInferenceSupport/extension_functions.jl")
 include("GraphVizSupport/extension_functions.jl")
-include("Maintenance/reset_notebooks.jl")
 
 export
     ros_path,

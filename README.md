@@ -123,6 +123,8 @@ Pull requests are also welcome.
    `AgePeriodCohort/white_nonhisp_death_rates_by_sex.csv` (made by `scripts/congress.jl` and `scripts/deathrates.jl`).
 5. Added the co-op election data of ROS section 4.6: `Coop/coop.csv` (made by `scripts/coop.jl`).
 6. Added the congressional election data of ROS section 10.6: `Congress/congress.csv` (copied unchanged from ROS-Examples).
+7. Added the data for chapter 11 of ROS: `Introclass/gradesW4315.csv`, `Newcomb/newcomb.csv` and
+   `Unemployment/unemp.csv` (made by `scripts/ch11data.jl`).
 
 ### Version 0.1.0
 

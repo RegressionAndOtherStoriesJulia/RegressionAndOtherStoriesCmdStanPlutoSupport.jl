@@ -124,9 +124,10 @@ Pull requests are also welcome.
 
 ## Versions
 
-### Version 0.1.1
+### Version 0.2.0
 
-1. `healthdata.csv` now matches the data in ROS-Examples: the most recent values, and "Slovakia" instead of "Slovak Republic".
+1. Removed `armm_datadir` (there are no ARMM datasets).
+2. `healthdata.csv` now matches the data in ROS-Examples: the most recent values, and "Slovakia" instead of "Slovak Republic".
 
 ### Version 0.1.0
 

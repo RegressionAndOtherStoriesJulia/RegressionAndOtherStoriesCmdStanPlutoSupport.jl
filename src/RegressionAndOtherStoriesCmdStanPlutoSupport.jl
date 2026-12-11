@@ -163,16 +163,6 @@ function arm_datadir(parts...)
     normpath(@__DIR__, "..", "data", "ARM", parts...)
 end
 
-"""
-    armm_datadir(parts...)
-
-Path to an ARMM dataset in this package, under `data/ARMM`. There are no ARMM
-datasets yet.
-"""
-function armm_datadir(parts...)
-    normpath(@__DIR__, "..", "data", "ARMM", parts...)
-end
-
 include("Utilities/bin_vector.jl")
 include("Utilities/rank_vector.jl")
 include("General/link.jl")
@@ -209,7 +199,6 @@ export
     ROS,
     ros_datadir,
     arm_datadir,
-    armm_datadir,
     posterior_df,
     fit_summary,
     summary_value,

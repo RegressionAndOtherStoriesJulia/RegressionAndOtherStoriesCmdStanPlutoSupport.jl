@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+RegressionAndOtherStoriesCmdStanPlutoSupport = "75f9974e-8a76-4de3-8d22-6ceaf1e0b2f0"
+
+[compat]
+Documenter = "~0.24"

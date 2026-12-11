@@ -46,7 +46,7 @@ The package is also used in project SR2StanPluto.jl v9+, a revised inplementatio
 
 The **supporting functions** are intended to be used in (currently) 3 Julia projects (also under development), [ROSStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSStanPluto.jl), [ROSTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSTuringPluto.jl) and [SR2StanPluto](https://xcelab.net/rm/statistical-rethinking/).
 
-All currently available **data files** are in `.csv` format and located in the `data` directory.
+All currently available **data files** are in `.csv` format and located in the `data` directory. Only the files the notebooks read are included; the full set is in [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/tree/main/data).
 
 If RegressionAndOtherStories.jl is loaded, the files can be read in as a DataFrame using e.g.:
 ```

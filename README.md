@@ -124,6 +124,10 @@ Pull requests are also welcome.
 
 ## Versions
 
+### Version 0.1.1
+
+1. `healthdata.csv` now matches the data in ROS-Examples: the most recent values, and "Slovakia" instead of "Slovak Republic".
+
 ### Version 0.1.0
 
 1. Initial version, using CmdStan.jl 7 instead of StanSample.jl.

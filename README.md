@@ -125,6 +125,8 @@ Pull requests are also welcome.
 6. Added the congressional election data of ROS section 10.6: `Congress/congress.csv` (copied unchanged from ROS-Examples).
 7. Added the data for chapter 11 of ROS: `Introclass/gradesW4315.csv`, `Newcomb/newcomb.csv` and
    `Unemployment/unemp.csv` (made by `scripts/ch11data.jl`).
+8. Added the data for chapter 12 of ROS: `Mesquite/mesquite.csv`, `Student/student-merged.csv` and
+   `Gay/gay_by_age.csv`, support for same-sex marriage by age (made by `scripts/ch12data.jl`).
 
 ### Version 0.1.0
 

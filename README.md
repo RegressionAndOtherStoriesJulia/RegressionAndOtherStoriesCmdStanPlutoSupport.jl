@@ -122,6 +122,7 @@ Pull requests are also welcome.
 4. Added the data for figures 2.10 to 2.12 of ROS: `Congress/congress_swings.csv` and
    `AgePeriodCohort/white_nonhisp_death_rates_by_sex.csv` (made by `scripts/congress.jl` and `scripts/deathrates.jl`).
 5. Added the co-op election data of ROS section 4.6: `Coop/coop.csv` (made by `scripts/coop.jl`).
+6. Added the congressional election data of ROS section 10.6: `Congress/congress.csv` (copied unchanged from ROS-Examples).
 
 ### Version 0.1.0
 

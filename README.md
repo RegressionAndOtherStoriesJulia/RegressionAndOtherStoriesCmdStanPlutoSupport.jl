@@ -1,14 +1,97 @@
 # RegressionAndOtherStoriesCmdStanPlutoSupport.jl
 
-Support functions and datasets for the RegressionAndOtherStoriesCmdStanPluto notebooks.
+[![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/actions/workflows/CI.yml)
+
+Support functions and datasets for the
+[RegressionAndOtherStoriesCmdStanPluto](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl)
+notebooks, which work through examples from *Regression and Other Stories* (ROS) and
+*Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM) using Stan (through CmdStan.jl) and Pluto.
+
 This package started as a copy of
-[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v0.19.5;
-the text below still comes from that package.
+[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v0.19.5,
+which uses StanSample.jl. See that package for the earlier version history.
 
-## Stan
+## Installation
 
-Stan models run through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) 7, which this package
-re-exports; StanSample.jl is no longer used. Sampling needs a CmdStan installation (≥ 2.40).
+```julia
+julia> using Pkg
+julia> Pkg.add("RegressionAndOtherStoriesCmdStanPlutoSupport")
+```
+
+Sampling needs a CmdStan installation (≥ 2.40); see the [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) README.
+
+## Usage
+
+```julia
+using CairoMakie
+using RegressionAndOtherStoriesCmdStanPlutoSupport     # also loads CmdStan.jl
+
+hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
+
+m = StanModel("hibbs", """
+data {
+  int<lower=1> N;
+  vector[N] growth;
+  vector[N] vote;
+}
+parameters {
+  real a;
+  real b;
+  real<lower=0> sigma;
+}
+model {
+  vote ~ normal(a + b * growth, sigma);
+}
+""")
+
+fit = stan(m, Sample(); data=(N=nrow(hibbs), growth=hibbs.growth, vote=hibbs.vote))
+
+post = posterior_df(fit)                            # draws as a DataFrame
+ms = model_summary(post, [:a, :b, :sigma])
+summary_value(ms, :b, :mean)
+
+trankplot(post, "b")
+```
+
+## Contents
+
+Always available after `using RegressionAndOtherStoriesCmdStanPlutoSupport`:
+
+* Data: `ros_datadir` and `arm_datadir`; see [Datasets](#datasets).
+* Stan results: `posterior_df`, `fit_summary`, `summary_value`, `distr`.
+* Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`, `errorbars_mean`, `errorbars_draws`.
+* Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `nested_column_to_array`.
+* Model comparison, using PSIS.jl: `lppd`, `waic`, `psisloo`, `pk_qualify`.
+* Other: `scale_df_cols!`, `zscore_transform`, `jitter`, `default_figure_resolution`.
+* Re-exported: CmdStan.jl, CSV, DataFrames, CategoricalArrays, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
+  NamedArrays, KernelDensity, LaTeXStrings, Graphs, MetaGraphs and a few smaller packages.
+
+Through package extensions, once the other packages are loaded:
+
+| Load | Adds |
+|---|---|
+| Makie (or CairoMakie) | `trankplot`, `plot_chains`, `pairplot`, `plot_model_coef`, `getellipsepoints` |
+| CausalInference | `create_pcalg_gauss_dag`, `create_pcalg_cmi_dag`, `create_fci_dag`, `create_ges_dag`, `all_paths`, `skeleton_graph` |
+| GraphViz and CairoMakie | `gvplot`, `create_png_image`, `to_gv` |
+
+CmdStan.jl and Distributions.jl both export `Laplace`, so write `CmdStan.Laplace` or `Distributions.Laplace`.
+
+## Datasets
+
+The datasets are `.csv` files in the `data` directory: `ros_datadir("HDI", "hdi.csv")` is the path to `data/ROS/HDI/hdi.csv`,
+and `arm_datadir` does the same for `data/ARM`. Only the files the notebooks read are included; the full set is in
+[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/tree/main/data).
+
+Some were converted from the files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples), as shown in the
+`scripts` directory (e.g. `scripts/hdi.jl`). To read the original files, point `JULIA_ROS_HOME` to a copy of that package
+(R itself is not needed) and use `ros_data`:
+
+```julia
+ENV["JULIA_ROS_HOME"] = expanduser("~/Projects/R/ROS-Examples")
+hdi = CSV.read(ros_data("HDI", "hdi.dat"), DataFrame; delim=" ")
+```
+
+## Coming from StanSample.jl
 
 | Instead of (StanSample.jl) | Use |
 |---|---|
@@ -21,179 +104,29 @@ re-exports; StanSample.jl is no longer used. Sampling needs a CmdStan installati
 | `qm.distr` of a quadratic approximation | `distr(quap(m; data, init))` |
 | `plot_model_coef([m1, m2], pars)` | `plot_model_coef([fit1, fit2], pars)` |
 
-For model comparison: `lppd`, `waic`, `psisloo` and `pk_qualify`, using PSIS.jl.
+`fit_summary` uses CmdStan's column names, such as `Mean` and `StdDev`.
 
-`fit_summary` uses CmdStan's column names, such as `Mean` and `StdDev`. CmdStan.jl and Distributions.jl
-both export `Laplace`, so write `CmdStan.Laplace` or `Distributions.Laplace`.
+## Notebook maintenance
 
-| **Project Status**          |  **Build Status** |
-|:---------------------------:|:-----------------:|
-|![][project-status-img] | ![][CI-build] |
+`reset_notebook!` and `reset_selected_notebooks_in_notebooks_df!` (not exported) reset Pluto notebooks:
 
-[CI-build]: https://github.com/stanjulia/StanSample.jl/workflows/CI/badge.svg?branch=master
+1. They remove the Project and Manifest sections from a notebook.
+2. With `reset_activate=true` (the default) they comment out lines with `Pkg.activate(...)`.
+3. With `reset_activate=false, set_activate=true` they enable those lines again.
 
-[issues-url]: https://github.com/stanjulia/ROSbase.jl/issues
-
-[project-status-img]: https://img.shields.io/badge/lifecycle-experimental-orange.svg
-
-## Purpose (once completed)
-
-RegressionAndOtherStories.jl contains supporting (Julia) functions and the data files used in ["Regression and Other Stories"](https://avehtari.github.io/ROS-Examples/) by Andrew Gelham, Jennifer Hill and Aki Vehtari.
-
-The package is also used in project SR2StanPluto.jl v9+, a revised inplementation of the [Statistical Rethinking](https://github.com/StatisticalRethinkingJulia) support functions using Makie.jl, CausalInference.jl and GraphViz.jl. 
-
-## Contents
-
-The **supporting functions** are intended to be used in (currently) 3 Julia projects (also under development), [ROSStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSStanPluto.jl), [ROSTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSTuringPluto.jl) and [SR2StanPluto](https://xcelab.net/rm/statistical-rethinking/).
-
-All currently available **data files** are in `.csv` format and located in the `data` directory. Only the files the notebooks read are included; the full set is in [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/tree/main/data).
-
-If RegressionAndOtherStories.jl is loaded, the files can be read in as a DataFrame using e.g.:
-```
-hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
-```
-
-For that purpose `ros_datadir()` is exported.
-
-If needed, Stata files (`.dat`) have been converted to `.csv` files as is illustrated by a few scripts in the `scripts` directory, e.g. see `scripts\hdi.jl`. To access the Stata files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples) RegressionAndOtherStories.jl expects the environment variable `JULIA_ROS_HOME` to be defined, e.g.:
-```
-ENV["JULIA_ROS_HOME"] = expanduser("~/Projects/R/ROS-Examples")
-```
-
-R itself does not necessarily need to be installed for this to work. 
-
-If so desired, direct use of the Stata files is also possible as the Stata to .csv file conversion scripts mentioned above show.
-
-## Approach
-
-RegressionAndOtherStories.jl v9+ is using Julia's package extension option. In particular Turing, Stan, Makie, GraphViz and CausalInference, if needed, are included as extensions.
-
-Over time I might minimize the use of AlgebraOfGraphics.jl. It is a nice package but also a bit more difficult to tailor (compared to Makie/CairoMakie).
-
-I expect I can use ParetoSmoothedImportanceSampling.jl as is but will take another look at PSIS.jl and ParetoSmooth.jl when revising the relevant chapters.
-
-## Project maintenance for Pluto notebooks
-
-In the subdirectory `src/Maintenance/reset_notebooks.jl` is a function I use in the Pluto notebook projects (SR2StanPluto, ROSStanPluto, etc.). The function potentially makes three changes to selected notebooks: 
-
-1. If it finds a line starting with `Pkg.activate` it disables that line if `reset_activate = true`.
-
-2. If it finds a line starting with `#Pkg.activate` it enables that line if `set_activate = true`.
-
-3. It removes the Project and Manifest sections of all notebooks selected for reset. See the maintenance notebooks in projects such as SR2StanPluto and ROSStanPluto.
-
-Using `Pkg.activate(...)` is useful if your workflow uses many different notebooks. E.g., in my workflow I `] up` the project `SR2StanPluto` in the REPL before I start opening individual notebooks in Pluto. 
+The maintenance notebook in RegressionAndOtherStoriesCmdStanPluto shows how to use them.
 
 ## Issues, comments and questions
 
-Please file issues, comments and questions [here](https://github.com/stanjulia/ROSbase.jl/issues).
-
+Please file issues, comments and questions
+[here](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/issues).
 Pull requests are also welcome.
 
 ## Versions
 
-### Versions 0.12 and 0.13
-
-1. Switching to PCDAG and FCIDAG when using CausalInference.jl.
-
-### Version 0.11
-
-1. Redone working with CausalInference.jl.
-2. Added introductory CausalInference notebooks.
-
-### Version 0.10
-
-1. Redone DAG struct.
-2. Use GraphViz with CairoMakie.
-3. switch to use CairoMakie instead of GLMakie.
-
-### Version 0.9
-
-1. Switch to extensions.
-2. Added simulate function.
-3. Added scale_df_cols! (scale! conflicted with Makie and other packages).
-4. Switching to CausalInference.jl as a replacement for StructuralCausalModels.jl.
-5. Possibly switching to either PSIS.jl or ParetoSmooth.jl as a replacement for ParetoSmoothedImportanceSampling.jl.
-6. Switched to Makie.jl and GLMakie.jl as back-end.
-7. Use of GraphViz.jl to display DAGs.
-
-### Versions 0.7 and 0.8
-
-1. Primarily following package updates.
-
-### Version 0.6.1
-
-1. Changed back to use DataFrames directly as basis for summaries.
-2. Use getindex to access single elements in summary DataFrames (first argument taken vrom `parameters` column in df)
-3. For Stan use array() to group nested columns into a matrix. For Turing continue to use nested_column_to_array.
-
-### Release 0.5.0
-
-1. Added DataFrame operatior function (not exported).
-2. Added errorbars_mean and errorbars_draws.
-3. Added nested_column_to_array.
-4. Made model_summary String/Symbol agnostic.
-
-### Release 0.4.5
-
-1. Doc fixes by Pietro Monticone
-2. Added model_summary(::SampleModel).
-
-### Release 0.4.x
-
-1. Model_summary and plot_chains (accept both Symbol and Strings)
-2. Focus on Appendices A and B.
-3. Focus on chapters 4, 5, 6, 7
-
-### Versions 0.3.6 - 0.3.10
-
-1. Fine tuning working with ros_functions and ros_notebooks.
-
-### Release 0.3.5
-
-1. Added maintenance functions for a (large) set of notebooks.
-
-### Release 0.3.4
-
-1. Is tagging using JuliaHub with setting branch name working?
-
-### Version 0.3.3
-
-1. Add initial version of notebook maintenance routines.
-2. Tag this version (if not done by TagBot)
-
-### Version 0.3.2
-
-1. Fix Makie and AoG glue scripts.
-
-### Version 0.3.1
-
-1. StatsFuns compat entry to 1.0.
-
-### Version 0.3.0 (under development)
-
-1. Switch back to using Requires.jl
-2. Switch to using `eachindex()` where appropriate.
-3. Experimental versions for chapter 3.
-
-### Version 0.2.4
-
-1. Chapter 2 mostly done
-2. Added trankplot function
-
-### Version 0.2.0
-
-1. Support for the 5 examples from chapter 1 done.
-2. Added plot_chains() and model_summary() functions.
-3. Added Makie and AlgebraOfGraphics as dependencies.
-
-Note: Source files for Makie/AoG are all in src/Makie/ to simplify moving those to a separate repo (not my intention right now, but still).
-
-4. In sync with both ROS[Turing|Stan]Pluto projects tagged 2.3 and up.
-
 ### Version 0.1.0
 
-1. Initial commit (to registrate the package for usage in projects).
+1. Initial version, using CmdStan.jl 7 instead of StanSample.jl.
 
 ## References
 
@@ -205,9 +138,9 @@ which in a sense is a major update to item 3. below.
 
 There is no shortage of other good books on Bayesian statistics. A few of my favorites are:
 
-1. [Bolstad: Introduction to Bayesian statistics](http://www.wiley.com/WileyCDA/WileyTitle/productCd-1118593227.html)
+1. Bolstad: Introduction to Bayesian statistics
 
-2. [Bolstad: Understanding Computational Bayesian Statistics](http://www.wiley.com/WileyCDA/WileyTitle/productCd-0470046090.html)
+2. Bolstad: Understanding Computational Bayesian Statistics
 
 3. [Gelman, Hill: Data Analysis Using Regression and Multilevel/Hierarchical Models](http://www.stat.columbia.edu/~gelman/arm/)
 

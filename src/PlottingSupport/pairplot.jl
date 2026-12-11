@@ -1,14 +1,15 @@
 """
+    pairplot(df; stride = 1, colormap = :thermal, fsize = default_figure_resolution)
 
-Pairplot
+A grid of scatter plots of every column of `df` against every other column.
 
-$(SIGNATURES)
+## Arguments
+* `df::DataFrame` : the values, e.g. posterior draws
+* `stride = 1` : plot every `stride`-th row
+* `colormap = :thermal` : colors the points by row order
+* `fsize` : figure size
 
-## Positional arguments
-```julia
-* `df::DataFrame` # DataFrame holding the values
-```
-
+Returns a Makie `Figure`. Needs Makie or CairoMakie.
 """
 function pairplot() end
 

@@ -1,11 +1,15 @@
 
 """
-# lin
+    lin(a, b, c, x...)
 
-Create a polynomial observation matrix.
+The linear predictor `a + b * c + x[1] * x[2] + x[3] * x[4] + ...`, computed
+element-wise: `x` holds pairs of coefficient and predictor.
 
-$(SIGNATURES)
+# Example
 
+```julia
+mu = lin(post.a, post.b1, weight, post.b2, weight .^ 2)
+```
 """
 function lin(a, b, c, x...)
     result = @. a + b * c

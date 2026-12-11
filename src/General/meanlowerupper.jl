@@ -1,10 +1,12 @@
 """
-# meanlowerupper
+    meanlowerupper(data, PI = (0.055, 0.945))
 
-Compute a NamedTuple with means, lower and upper PI values.
+The mean and the `PI` quantiles of each **row** of the matrix `data`, e.g.
+simulated values with one row per x value and one column per draw.
 
-$(SIGNATURES)
+Returns a NamedTuple `(mean, lower, upper, raw)`, where `raw` is `data`.
 
+See `estimparam` for the same per column.
 """
 function meanlowerupper(data, PI = (0.055, 0.945))
     m = mean.(eachrow(data))

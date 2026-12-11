@@ -1,13 +1,19 @@
 """
-# getellipsepoints
+    getellipsepoints(μ, Σ, confidence = 0.95)
 
-Plot confidence intervals of a covariance matrix.
+Points on the `confidence` ellipse of a two-dimensional normal distribution with
+mean `μ` and covariance matrix `Σ`.
 
-$(SIGNATURES)
+Returns a tuple `(x, y)` of 100 points each. Needs Makie or CairoMakie.
 
-See the examples in `research/Ellipse/cov_ellipse.jl` in both the 
-ROSTuringPluto and ROSStanPluto projects.
+# Example
 
+```julia
+lines!(getellipsepoints(μ, Σ)...)
+lines!(getellipsepoints(μ, Σ, 0.5)...)
+```
+
+See ROS chapter 8 in RegressionAndOtherStoriesCmdStanPluto.
 """
 function getellipsepoints() end
 

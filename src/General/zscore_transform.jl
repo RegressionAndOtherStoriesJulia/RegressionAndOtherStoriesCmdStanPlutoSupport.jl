@@ -1,10 +1,16 @@
 """
-# zscore_transform
+    zscore_transform(data)
 
-Compute zsores.
+A pair of functions `(z, unz)` based on the mean and standard deviation of
+`data`: `z` turns values into z-scores and `unz` turns z-scores back.
 
-$(SIGNATURES)
+# Example
 
+```julia
+z, unz = zscore_transform(df.weight)
+df.weight_s = z(df.weight)
+unz(df.weight_s) ≈ df.weight
+```
 """
 function zscore_transform(data)
     μ = mean(data)

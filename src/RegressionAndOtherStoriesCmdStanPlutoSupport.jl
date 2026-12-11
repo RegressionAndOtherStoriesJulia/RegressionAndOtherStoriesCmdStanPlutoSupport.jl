@@ -34,8 +34,7 @@ using DocStringExtensions: FIELDS, SIGNATURES, TYPEDEF
 # Direct access to the R repository "ROS-Examples"
 
 """
-
-ros_data()
+    ros_path(dataset = missing; env_var = "JULIA_ROS_HOME")
 
 Base part of the path to datafiles in the R package ROS-Examples.
 Return "" if `env_var` is not present in ENV.
@@ -80,8 +79,7 @@ function ros_path(dataset::Union{AbstractString, Missing} = missing;
 end
 
 """
-
-ros_data()
+    ros_data(dataset, parts...; env_var = "JULIA_ROS_HOME")
 
 Construct the path to a datafile in the R package ROS-Examples.
 Return "" if `env_var` is not present in ENV.
@@ -89,7 +87,7 @@ Return "" if `env_var` is not present in ENV.
 ## Positional argument
 ```julia
 * `dataset::AbstractString`
-* `parts::Vector{AbstractString}` # Path to data file in 
+* `parts::Vector{AbstractString}` # Path to the file in the dataset's `data` folder
 ```
 
 ### Keyword arguments
@@ -120,34 +118,26 @@ function ros_data(dataset, parts...; env_var="JULIA_ROS_HOME")
     normpath(joinpath(ros_path(dataset), "data", parts...))
 end
 
+"""
+    default_figure_resolution
+
+The default figure size, `(1100, 600)`, used by the plotting functions:
+`Figure(; size = default_figure_resolution)`.
+"""
 default_figure_resolution =  (1100, 600);
 
 # Access RegressionAndOtherStoriesCmdStanPlutoSupport.jl ROS data files (.csv) using ros_datadir()
 """
+    ros_datadir(parts...)
 
-# ros_datadir()
+Path to a ROS dataset in this package: `ros_datadir("HDI", "hdi.csv")` is
+`data/ROS/HDI/hdi.csv`. Without arguments, the path to `data/ROS`.
 
-Path to the RegressionAndOtherStoriesCmdStanPlutoSupport.jl data files.
+See also `arm_datadir`.
 
-Construct the path to a dataset in RegressionAndOtherStoriesCmdStanPlutoSupport.jl.
+# Example
 
-## Positional argument
-```julia
-* `parts::Vector{AbstractString}` # Path to data file in 
-```
-
-### Returns
-```julia
-* `path::AbstractString` # Path or "".
-```
-
-# Extended help
-
-Examples:
-```julia
-ros_datadir("ElectionsEconomy", "hibbs.dat")
-```
-or, to read in as a DataFrame:
+To read a dataset as a DataFrame:
 ```julia
 hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
 ```
@@ -157,10 +147,28 @@ function ros_datadir(parts...)
     normpath(@__DIR__, "..", "data", "ROS", parts...)
 end
 
+"""
+    arm_datadir(parts...)
+
+Path to an ARM dataset in this package: `arm_datadir("radon", "radon.csv")` is
+`data/ARM/radon/radon.csv`. Without arguments, the path to `data/ARM`.
+
+# Example
+
+```julia
+radon = CSV.read(arm_datadir("radon", "radon.csv"), DataFrame)
+```
+"""
 function arm_datadir(parts...)
     normpath(@__DIR__, "..", "data", "ARM", parts...)
 end
 
+"""
+    armm_datadir(parts...)
+
+Path to an ARMM dataset in this package, under `data/ARMM`. There are no ARMM
+datasets yet.
+"""
 function armm_datadir(parts...)
     normpath(@__DIR__, "..", "data", "ARMM", parts...)
 end

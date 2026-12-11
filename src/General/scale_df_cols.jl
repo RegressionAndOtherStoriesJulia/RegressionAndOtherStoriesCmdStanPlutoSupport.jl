@@ -2,37 +2,24 @@ using DataFrames, Statistics
 import Distributions: scale!
 
 """
+    scale_df_cols!(df, var, ext = "_s")
 
-# scale!
+Add standardized copies of one or more columns to a DataFrame: each value
+minus the column mean, divided by the column standard deviation.
 
-Augment a DataFrame with scaled values of 1 or more columns
+### Arguments
+* `df::DataFrame` : DataFrame
+* `var::Union{Symbol, Vector{Symbol}}` : column(s) to scale
+* `ext::String = "_s"` : suffix for the name of the new column(s)
 
-### Method
-```julia
-scale!(df, var, ext) 
-```
-
-### Required arguments
-```julia
-* `df::DataFrame`                      : DataFrame
-* `var::Union{Symbol, Vector{Symbol}}` : Variables to scale
-* `ext::String="_s"`                   : Suffix for scaled variable(s)
-```
-
-### Return values
-```julia
-* `result::DataFrame`                  : Augmented DataFrame
-```
+### Returns
+With a vector of columns, `df`; with a single column, the new column.
 
 ### Example
 ```julia
-scale!(df, :var1)
-
-or
-
-scale!(mydf, [:var1, var2])
+scale_df_cols!(df, :var1)            # adds :var1_s
+scale_df_cols!(df, [:var1, :var2])
 ```
-
 """
 function scale_df_cols!(
     df::DataFrame, 

@@ -108,6 +108,16 @@ mutable struct FCIDAG <: AbstractDAG
     covm::NamedArray
 end
 
+"""
+Directed acyclic graph struct to hold GES algorithm output
+
+Fields: `name`, the assumed DAG (`g`, `g_tuple_list`, `g_dot_str`, `vars`),
+the estimated DAG (`est_g`, `est_g_dot_str`), the observations `df`, the GES
+`method`, `penalty` and `score`, the `elapsed` time and the covariance matrix
+`covm`.
+
+Created by `create_ges_dag`.
+"""
 mutable struct GESDAG <: AbstractDAG
     name::AbstractString
     
@@ -140,6 +150,14 @@ function create_pcalg_cmi_dag() end
 function create_fci_dag() end
 function create_ges_dag() end
 function create_tuple_list() end
+"""
+    skeleton_graph(d::AbstractDAG)
+
+The skeleton of the assumed DAG of `d`: the undirected `Graphs.Graph` with an
+edge wherever `d.g` has an edge in either direction.
+
+Needs CausalInference.
+"""
 function skeleton_graph() end
 function all_paths() end
 

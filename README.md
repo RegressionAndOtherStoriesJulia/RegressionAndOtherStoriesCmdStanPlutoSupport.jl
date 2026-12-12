@@ -138,6 +138,9 @@ Pull requests are also welcome.
 13. Added the data for chapter 20 of ROS: `Childcare/cc2.csv` (copied by `scripts/ch20data.jl`).
 14. Added the data for chapter 21 of ROS: `Sesame/sesame.csv` and `ChileSchools/chile.csv`
     (copied by `scripts/ch21data.jl`).
+15. Added the data for chapter 22 of ROS: `Golf/golf.txt` (copied unchanged) and
+    `Gay/gay_know_by_age.csv`, whether respondents know someone gay, by age (both made by
+    `scripts/ch22data.jl`).
 
 ### Version 0.1.0
 

@@ -127,6 +127,8 @@ Pull requests are also welcome.
    `Unemployment/unemp.csv` (made by `scripts/ch11data.jl`).
 8. Added the data for chapter 12 of ROS: `Mesquite/mesquite.csv`, `Student/student-merged.csv` and
    `Gay/gay_by_age.csv`, support for same-sex marriage by age (made by `scripts/ch12data.jl`).
+9. Added the arsenic wells data of ROS section 13.7: `Arsenic/wells.csv` and `Arsenic/well_locations.csv`
+   (made by `scripts/ch13data.jl`).
 
 ### Version 0.1.0
 

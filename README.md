@@ -136,6 +136,8 @@ Pull requests are also welcome.
     (copied by `scripts/ch17data.jl`).
 12. Added the data for chapter 19 of ROS: `Incentives/incentives.csv` (copied by `scripts/ch19data.jl`).
 13. Added the data for chapter 20 of ROS: `Childcare/cc2.csv` (copied by `scripts/ch20data.jl`).
+14. Added the data for chapter 21 of ROS: `Sesame/sesame.csv` and `ChileSchools/chile.csv`
+    (copied by `scripts/ch21data.jl`).
 
 ### Version 0.1.0
 

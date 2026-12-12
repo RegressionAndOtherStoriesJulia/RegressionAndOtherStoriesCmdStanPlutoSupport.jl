@@ -135,6 +135,7 @@ Pull requests are also welcome.
 11. Added the data for chapter 17 of ROS: `Poststrat/poll.csv` and `Imputation/SIS.csv`
     (copied by `scripts/ch17data.jl`).
 12. Added the data for chapter 19 of ROS: `Incentives/incentives.csv` (copied by `scripts/ch19data.jl`).
+13. Added the data for chapter 20 of ROS: `Childcare/cc2.csv` (copied by `scripts/ch20data.jl`).
 
 ### Version 0.1.0
 

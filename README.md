@@ -132,6 +132,8 @@ Pull requests are also welcome.
 10. Added the data for chapter 15 of ROS: `Roaches/roaches.csv` and the storable votes games
     `Storable/2playergames.csv`, `Storable/3playergames.csv` and `Storable/6playergames.csv`
     (copied by `scripts/ch15data.jl`).
+11. Added the data for chapter 17 of ROS: `Poststrat/poll.csv` and `Imputation/SIS.csv`
+    (copied by `scripts/ch17data.jl`).
 
 ### Version 0.1.0
 

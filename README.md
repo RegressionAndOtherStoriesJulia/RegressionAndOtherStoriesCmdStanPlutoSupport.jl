@@ -129,6 +129,9 @@ Pull requests are also welcome.
    `Gay/gay_by_age.csv`, support for same-sex marriage by age (made by `scripts/ch12data.jl`).
 9. Added the arsenic wells data of ROS section 13.7: `Arsenic/wells.csv` and `Arsenic/well_locations.csv`
    (made by `scripts/ch13data.jl`).
+10. Added the data for chapter 15 of ROS: `Roaches/roaches.csv` and the storable votes games
+    `Storable/2playergames.csv`, `Storable/3playergames.csv` and `Storable/6playergames.csv`
+    (copied by `scripts/ch15data.jl`).
 
 ### Version 0.1.0
 

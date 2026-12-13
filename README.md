@@ -18,7 +18,30 @@ julia> using Pkg
 julia> Pkg.add("RegressionAndOtherStoriesCmdStanPlutoSupport")
 ```
 
-Sampling needs a CmdStan installation (≥ 2.40); see the [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) README.
+This package needs Julia 1.10 or later. Sampling also needs a CmdStan installation (≥ 2.40); see the [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) README.
+
+## Contents
+
+Always available after `using RegressionAndOtherStoriesCmdStanPlutoSupport`:
+
+* Data: `ros_datadir` and `arm_datadir`; see [Datasets](#datasets).
+* Stan results: `posterior_df`, `fit_summary`, `summary_value`, `distr`.
+* Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`, `errorbars_mean`, `errorbars_draws`.
+* Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `nested_column_to_array`.
+* Model comparison, using PSIS.jl: `lppd`, `waic`, `psisloo`, `pk_qualify`.
+* Other: `scale_df_cols!`, `zscore_transform`, `jitter`, `default_figure_resolution`.
+* Re-exported: CmdStan.jl, CSV, DataFrames, CategoricalArrays, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
+  NamedArrays, KernelDensity, LaTeXStrings, Graphs, MetaGraphs and a few smaller packages.
+
+Through package extensions, once the other packages are loaded:
+
+| Load | Adds |
+|---|---|
+| Makie (or CairoMakie) | `trankplot`, `plot_chains`, `pairplot`, `plot_model_coef`, `getellipsepoints` |
+| CausalInference | `create_pcalg_gauss_dag`, `create_pcalg_cmi_dag`, `create_fci_dag`, `create_ges_dag`, `all_paths`, `skeleton_graph` |
+| GraphViz and CairoMakie | `gvplot`, `create_png_image`, `to_gv` |
+
+CmdStan.jl and Distributions.jl both export `Laplace`, so write `CmdStan.Laplace` or `Distributions.Laplace`.
 
 ## Usage
 
@@ -52,29 +75,6 @@ summary_value(ms, :b, :mean)
 
 trankplot(post, "b")
 ```
-
-## Contents
-
-Always available after `using RegressionAndOtherStoriesCmdStanPlutoSupport`:
-
-* Data: `ros_datadir` and `arm_datadir`; see [Datasets](#datasets).
-* Stan results: `posterior_df`, `fit_summary`, `summary_value`, `distr`.
-* Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`, `errorbars_mean`, `errorbars_draws`.
-* Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `nested_column_to_array`.
-* Model comparison, using PSIS.jl: `lppd`, `waic`, `psisloo`, `pk_qualify`.
-* Other: `scale_df_cols!`, `zscore_transform`, `jitter`, `default_figure_resolution`.
-* Re-exported: CmdStan.jl, CSV, DataFrames, CategoricalArrays, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
-  NamedArrays, KernelDensity, LaTeXStrings, Graphs, MetaGraphs and a few smaller packages.
-
-Through package extensions, once the other packages are loaded:
-
-| Load | Adds |
-|---|---|
-| Makie (or CairoMakie) | `trankplot`, `plot_chains`, `pairplot`, `plot_model_coef`, `getellipsepoints` |
-| CausalInference | `create_pcalg_gauss_dag`, `create_pcalg_cmi_dag`, `create_fci_dag`, `create_ges_dag`, `all_paths`, `skeleton_graph` |
-| GraphViz and CairoMakie | `gvplot`, `create_png_image`, `to_gv` |
-
-CmdStan.jl and Distributions.jl both export `Laplace`, so write `CmdStan.Laplace` or `Distributions.Laplace`.
 
 ## Datasets
 

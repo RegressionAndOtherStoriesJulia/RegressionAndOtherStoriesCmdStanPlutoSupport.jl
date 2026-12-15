@@ -2,14 +2,16 @@
 
 [![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/actions/workflows/CI.yml)
 
-Support functions and datasets for the
+The package the
 [RegressionAndOtherStoriesCmdStanPluto](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl)
-notebooks, which work through examples from *Regression and Other Stories* (ROS) and
+notebooks load. They work through examples from *Regression and Other Stories* (ROS) and
 *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM) using Stan (through CmdStan.jl) and Pluto.
 
-This package started as a copy of
-[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v0.19.5,
-which uses StanSample.jl. See that package for the earlier version history.
+From v0.3 this package is a thin wrapper: one `using` that loads
+[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v2
+(the datasets, and through it the functions of
+[StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6) and
+CmdStan.jl. Before v0.3 it held its own copy of those functions and datasets.
 
 ## Installation
 
@@ -18,28 +20,18 @@ julia> using Pkg
 julia> Pkg.add("RegressionAndOtherStoriesCmdStanPlutoSupport")
 ```
 
-This package needs Julia 1.10 or later. Sampling also needs a CmdStan installation (≥ 2.40); see the [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) README.
+This package needs Julia 1.11 or later. Sampling also needs a CmdStan installation (≥ 2.40); see the [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) README.
 
 ## Contents
 
-Always available after `using RegressionAndOtherStoriesCmdStanPlutoSupport`:
+`using RegressionAndOtherStoriesCmdStanPlutoSupport` loads:
 
-* Data: `ros_datadir` and `arm_datadir`; see [Datasets](#datasets).
-* Stan results: `posterior_df`, `fit_summary`, `summary_value`, `distr`.
-* Summaries and intervals: `model_summary`, `hpdi`, `PI`, `estimparam`, `meanlowerupper`, `errorbars_mean`, `errorbars_draws`.
-* Posterior helpers: `link`, `lin`, `simulate`, `logprob`, `nested_column_to_array`.
-* Model comparison, using PSIS.jl: `lppd`, `waic`, `psisloo`, `pk_qualify`.
-* Other: `scale_df_cols!`, `zscore_transform`, `jitter`, `default_figure_resolution`.
-* Re-exported: CmdStan.jl, CSV, DataFrames, CategoricalArrays, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
-  NamedArrays, KernelDensity, LaTeXStrings, Graphs, MetaGraphs and a few smaller packages.
-
-Through package extensions, once the other packages are loaded:
-
-| Load | Adds |
-|---|---|
-| Makie (or CairoMakie) | `trankplot`, `plot_chains`, `pairplot`, `plot_model_coef`, `getellipsepoints` |
-| CausalInference | `create_pcalg_gauss_dag`, `create_pcalg_cmi_dag`, `create_fci_dag`, `create_ges_dag`, `all_paths`, `skeleton_graph` |
-| GraphViz and CairoMakie | `gvplot`, `create_png_image`, `to_gv` |
+* Data (RegressionAndOtherStories.jl): `ros_datadir` and `arm_datadir`; see [Datasets](#datasets). Also `jitter`.
+* Stan results (StatisticalRethinking.jl's CmdStan extension, active because CmdStan.jl is loaded): `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`, `loglik`.
+* General functions (StatisticalRethinking.jl): `model_summary`, `summary_value`, `hpdi`, `PI`, `link`, `simulate`, `lppd`, `waic`, `psisloo`, `pk_qualify`, `compare_models`, `scale_df_cols!`, `default_figure_resolution`, and, with Makie loaded, `trankplot`, `plot_chains`, `pairplot`, `plot_model_coef`, `getellipsepoints`.
+* Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
+  NamedArrays, KernelDensity, LaTeXStrings, Graphs, and the packages the notebooks used through earlier versions
+  (CategoricalArrays, Dates, DataStructures, NamedTupleTools, OrderedCollections, DelimitedFiles, Unicode, MetaGraphs).
 
 CmdStan.jl and Distributions.jl both export `Laplace`, so write `CmdStan.Laplace` or `Distributions.Laplace`.
 
@@ -78,18 +70,11 @@ trankplot(post, "b")
 
 ## Datasets
 
-The datasets are `.csv` files in the `data` directory: `ros_datadir("HDI", "hdi.csv")` is the path to `data/ROS/HDI/hdi.csv`,
-and `arm_datadir` does the same for `data/ARM`. Only the files the notebooks read are included; the full set is in
-[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/tree/main/data).
+The datasets are `.csv` files in RegressionAndOtherStories.jl's `data` directory: `ros_datadir("HDI", "hdi.csv")` is the path
+to `data/ROS/HDI/hdi.csv`, and `arm_datadir` does the same for `data/ARM`. Only the files the notebooks read are included.
 
-Some were converted from the files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples), as shown in the
-`scripts` directory (e.g. `scripts/hdi.jl`). To read the original files, point `JULIA_ROS_HOME` to a copy of that package
-(R itself is not needed) and use `ros_data`:
-
-```julia
-ENV["JULIA_ROS_HOME"] = expanduser("~/Projects/R/ROS-Examples")
-hdi = CSV.read(ros_data("HDI", "hdi.dat"), DataFrame; delim=" ")
-```
+Some were converted from the files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples); RegressionAndOtherStories.jl's
+`scripts` directory shows how.
 
 ## Coming from StanSample.jl
 
@@ -113,6 +98,11 @@ Please file issues, comments and questions
 Pull requests are also welcome.
 
 ## Versions
+
+### Version 0.3.0
+
+1. A thin wrapper around RegressionAndOtherStories.jl v2 and CmdStan.jl. The datasets and the data scripts moved to RegressionAndOtherStories.jl; the functions come from StatisticalRethinking.jl v6, through RegressionAndOtherStories.jl.
+2. Removed, as no notebook uses them: `ros_path`, `ros_data`, `lin`, `errorbars_mean`, `errorbars_draws`, `zscore_transform`, `nested_column_to_array`, the constant `ROS`, and the `Requires` code.
 
 ### Version 0.2.0
 

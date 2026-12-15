@@ -21,16 +21,32 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.10'
+          - '1.11'
           - '1'
         os:
           - ubuntu-latest
     steps:
+      # Until RegressionAndOtherStories.jl v2 and StatisticalRethinking.jl v6 are
+      # registered, Project.toml finds them next to this package through [sources]:
+      # check out all three side by side.
       - uses: actions/checkout@v4
+        with:
+          path: RegressionAndOtherStoriesCmdStanPlutoSupport
+      - uses: actions/checkout@v4
+        with:
+          repository: RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl
+          ref: v2
+          path: RegressionAndOtherStories
+      - uses: actions/checkout@v4
+        with:
+          repository: StatisticalRethinkingJulia/StatisticalRethinking.jl
+          ref: v6
+          path: StatisticalRethinking
       - uses: julia-actions/setup-julia@v2
         with:
           version: ${{ matrix.version }}
       - uses: julia-actions/cache@v2
-      - uses: julia-actions/julia-buildpkg@v1
       # Without CMDSTAN set, the Stan tests are skipped
-      - uses: julia-actions/julia-runtest@v1
+      - name: Run the tests
+        working-directory: RegressionAndOtherStoriesCmdStanPlutoSupport
+        run: julia --project=. -e 'using Pkg; Pkg.test()'

@@ -9,9 +9,7 @@ notebooks load. They work through examples from *Regression and Other Stories* (
 
 From v0.3 this package is a thin wrapper: one `using` that loads
 [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v2
-(the datasets, and through it the functions of
-[StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6) and
-CmdStan.jl. Before v0.3 it held its own copy of those functions and datasets.
+(the datasets and the shared functions) and CmdStan.jl. Before v0.3 it held its own copy of those functions and datasets.
 
 ## Installation
 
@@ -27,8 +25,8 @@ This package needs Julia 1.11 or later. Sampling also needs a CmdStan installati
 `using RegressionAndOtherStoriesCmdStanPlutoSupport` loads:
 
 * Data (RegressionAndOtherStories.jl): `ros_datadir` and `arm_datadir`; see [Datasets](#datasets). Also `jitter`.
-* Stan results (StatisticalRethinking.jl's CmdStan extension, active because CmdStan.jl is loaded): `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`, `loglik`.
-* General functions (StatisticalRethinking.jl): `model_summary`, `summary_value`, `hpdi`, `PI`, `link`, `simulate`, `lppd`, `waic`, `psisloo`, `pk_qualify`, `compare_models`, `scale_df_cols!`, `default_figure_resolution`, and, with Makie loaded, `trankplot`, `plot_chains`, `pairplot`, `plot_model_coef`, `getellipsepoints`.
+* Stan results (RegressionAndOtherStories.jl's CmdStan extension, active because CmdStan.jl is loaded): `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`, `loglik`.
+* General functions (RegressionAndOtherStories.jl): `model_summary`, `summary_value`, `link`, `lppd`, `waic`, `psisloo`, `pk_qualify`, `compare_posteriors`, `scale_df_cols!`, `getellipsepoints`, `notebook_layout`, `default_figure_resolution`, the Stan-style log mass functions, and, with Makie loaded, `trankplot` and `plot_chains`.
 * Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
   NamedArrays, KernelDensity, LaTeXStrings, Graphs, and the packages the notebooks used through earlier versions
   (CategoricalArrays, Dates, DataStructures, NamedTupleTools, OrderedCollections, DelimitedFiles, Unicode, MetaGraphs).
@@ -101,8 +99,8 @@ Pull requests are also welcome.
 
 ### Version 0.3.0
 
-1. A thin wrapper around RegressionAndOtherStories.jl v2 and CmdStan.jl. The datasets and the data scripts moved to RegressionAndOtherStories.jl; the functions come from StatisticalRethinking.jl v6, through RegressionAndOtherStories.jl.
-2. Removed, as no notebook uses them: `ros_path`, `ros_data`, `lin`, `errorbars_mean`, `errorbars_draws`, `zscore_transform`, `nested_column_to_array`, the constant `ROS`, and the `Requires` code.
+1. A thin wrapper around RegressionAndOtherStories.jl v2 and CmdStan.jl. The datasets and the data scripts moved to RegressionAndOtherStories.jl; so do the functions.
+2. Removed, as no notebook uses them: `ros_path`, `ros_data`, `lin`, `hpdi`, `PI`, `simulate`, `compare_models`, `pairplot`, `plot_model_coef`, `errorbars_mean`, `errorbars_draws`, `zscore_transform`, `nested_column_to_array`, the constant `ROS`, and the `Requires` code.
 
 ### Version 0.2.0
 

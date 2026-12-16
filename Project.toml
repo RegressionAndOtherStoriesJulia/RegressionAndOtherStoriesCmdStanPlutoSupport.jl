@@ -16,9 +16,6 @@ Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
 Unicode = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
 RegressionAndOtherStories = "21324389-b050-441a-ba7b-9a837781bda0"
 
-[sources]
-RegressionAndOtherStories = {path = "../RegressionAndOtherStories"}
-
 [compat]
 CategoricalArrays = "0.10, 1"
 CmdStan = "7"

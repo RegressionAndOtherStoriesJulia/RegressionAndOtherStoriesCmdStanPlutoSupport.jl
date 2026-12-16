@@ -97,6 +97,10 @@ Pull requests are also welcome.
 
 ## Versions
 
+### Version 0.3.1
+
+1. Allows MetaGraphs 0.9.
+
 ### Version 0.3.0
 
 1. A thin wrapper around RegressionAndOtherStories.jl v2 and CmdStan.jl. The datasets and the data scripts moved to RegressionAndOtherStories.jl; so do the functions.

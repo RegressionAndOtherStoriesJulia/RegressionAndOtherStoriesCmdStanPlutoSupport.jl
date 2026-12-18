@@ -1,99 +1,35 @@
 # RegressionAndOtherStoriesCmdStanPlutoSupport.jl
 
 [![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/actions/workflows/CI.yml)
+[![Docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/)
+[![Coverage](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl)
 
-The package the
-[RegressionAndOtherStoriesCmdStanPluto](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl)
-notebooks load. They work through examples from *Regression and Other Stories* (ROS) and
-*Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM) using Stan (through CmdStan.jl) and Pluto.
+The support package of the [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) notebooks, which work through *Regression and Other Stories* (ROS) and Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM) with Stan, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl), and [Pluto](https://plutojl.org). It is a thin wrapper: one `using` loads [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v2, the shared base of the three notebook projects (the datasets via `ros_datadir` and `arm_datadir`, summaries, model comparison, the plotting extension and the methods for Stan results), and CmdStan.jl.
 
-From v0.3 this package is a thin wrapper: one `using` that loads
-[RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v2
-(the datasets and the shared functions) and CmdStan.jl. Before v0.3 it held its own copy of those functions and datasets.
+## Usage
 
-## Installation
+To work through the book, you don't install this package yourself: use the [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) notebooks. Their project depends on this package, so installing the notebook project (`Pkg.instantiate()`) installs it, together with RegressionAndOtherStories.jl and CmdStan.jl, and each notebook loads it with one `using` line. [Running the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/#Running-the-notebooks) shows the steps.
+
+The [RegressionAndOtherStories.jl documentation](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/) describes the three notebook projects and how the packages fit together.
+
+## Installation (for updates or maintenance)
+
+Add the package yourself only to work on it, or to use its functions outside the notebooks:
 
 ```julia
 julia> using Pkg
 julia> Pkg.add("RegressionAndOtherStoriesCmdStanPlutoSupport")
 ```
 
-This package needs Julia 1.11 or later. Sampling also needs a CmdStan installation (≥ 2.40); see the [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) README.
+Julia 1.11 or later. Sampling needs a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (≥ 2.40), with the environment variable `CMDSTAN` set to its folder; see the CmdStan.jl README.
 
-## Contents
+## Documentation
 
-`using RegressionAndOtherStoriesCmdStanPlutoSupport` loads:
+The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/) has:
 
-* Data (RegressionAndOtherStories.jl): `ros_datadir` and `arm_datadir`; see [Datasets](#datasets). Also `jitter`.
-* Stan results (RegressionAndOtherStories.jl's CmdStan extension, active because CmdStan.jl is loaded): `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`, `loglik`.
-* General functions (RegressionAndOtherStories.jl): `model_summary`, `summary_value`, `link`, `lppd`, `waic`, `psisloo`, `pk_qualify`, `compare_posteriors`, `scale_df_cols!`, `getellipsepoints`, `notebook_layout`, `default_figure_resolution`, the Stan-style log mass functions, and, with Makie loaded, `trankplot` and `plot_chains`.
-* Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
-  NamedArrays, KernelDensity, LaTeXStrings, Graphs, and the packages the notebooks used through earlier versions
-  (CategoricalArrays, Dates, DataStructures, NamedTupleTools, OrderedCollections, DelimitedFiles, Unicode, MetaGraphs).
-
-CmdStan.jl and Distributions.jl both export `Laplace`, so write `CmdStan.Laplace` or `Distributions.Laplace`.
-
-## Usage
-
-```julia
-using CairoMakie
-using RegressionAndOtherStoriesCmdStanPlutoSupport     # also loads CmdStan.jl
-
-hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
-
-m = StanModel("hibbs", """
-data {
-  int<lower=1> N;
-  vector[N] growth;
-  vector[N] vote;
-}
-parameters {
-  real a;
-  real b;
-  real<lower=0> sigma;
-}
-model {
-  vote ~ normal(a + b * growth, sigma);
-}
-""")
-
-fit = stan(m, Sample(); data=(N=nrow(hibbs), growth=hibbs.growth, vote=hibbs.vote))
-
-post = posterior_df(fit)                            # draws as a DataFrame
-ms = model_summary(post, [:a, :b, :sigma])
-summary_value(ms, :b, :mean)
-
-trankplot(post, "b")
-```
-
-## Datasets
-
-The datasets are `.csv` files in RegressionAndOtherStories.jl's `data` directory: `ros_datadir("HDI", "hdi.csv")` is the path
-to `data/ROS/HDI/hdi.csv`, and `arm_datadir` does the same for `data/ARM`. Only the files the notebooks read are included.
-
-Some were converted from the files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples); RegressionAndOtherStories.jl's
-`scripts` directory shows how.
-
-## Coming from StanSample.jl
-
-| Instead of (StanSample.jl) | Use |
-|---|---|
-| `m = SampleModel("hibbs", src)` | `m = StanModel("hibbs", src)` |
-| `rc = stan_sample(m; data)`, `success(rc)` | `fit = stan(m, Sample(); data)` (throws an error on failure) |
-| `read_samples(m, :dataframe)` | `posterior_df(fit)` |
-| `read_samples(m, :nesteddataframe)` | `posterior_df(fit; nested=true)` |
-| `describe(m, [:a, :b])`, `read_summary(m)` | `fit_summary(fit, [:a, :b])`, `fit_summary(fit)` |
-| `ms[:a, :mean]` | `summary_value(ms, :a, :mean)` |
-| `qm.distr` of a quadratic approximation | `distr(quap(m; data, init))` |
-| `plot_model_coef([m1, m2], pars)` | `plot_model_coef([fit1, fit2], pars)` |
-
-`fit_summary` uses CmdStan's column names, such as `Mean` and `StdDev`.
-
-## Issues, comments and questions
-
-Please file issues, comments and questions
-[here](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/issues).
-Pull requests are also welcome.
+* [Contents](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/contents/): what `using RegressionAndOtherStoriesCmdStanPlutoSupport` loads, the datasets, and what replaces StanSample.jl's functions;
+* [Example](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/example/): the election regression of ROS chapter 7 with Stan;
+* [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/functions/): the package's docstring; the functions themselves are documented with RegressionAndOtherStories.jl.
 
 ## Versions
 
@@ -138,39 +74,10 @@ Pull requests are also welcome.
 
 1. Initial version, using CmdStan.jl 7 instead of StanSample.jl.
 
-## References
+## License
 
-Of course this package is focused on:
+The code in this package is released under the [MIT License](LICENSE.md). The datasets come with RegressionAndOtherStories.jl and remain under the terms of their original sources.
 
-0. [Gelman, Hill, Vehtari: Regression and Other Stories](https://www.cambridge.org/highereducation/books/regression-and-other-stories/DD20DD6C9057118581076E54E40C372C#overview)
+## Questions and issues
 
-which in a sense is a major update to item 3. below.
-
-There is no shortage of other good books on Bayesian statistics. A few of my favorites are:
-
-1. Bolstad: Introduction to Bayesian statistics
-
-2. Bolstad: Understanding Computational Bayesian Statistics
-
-3. [Gelman, Hill: Data Analysis Using Regression and Multilevel/Hierarchical Models](http://www.stat.columbia.edu/~gelman/arm/)
-
-4. [McElreath: Statistical Rethinking](http://xcelab.net/rm/statistical-rethinking/)
-
-5. [Kruschke: Doing Bayesian Data Analysis](https://sites.google.com/site/doingbayesiandataanalysis/what-s-new-in-2nd-ed)
-
-6. [Lee, Wagenmakers: Bayesian Cognitive Modeling](https://www.cambridge.org/us/academic/subjects/psychology/psychology-research-methods-and-statistics/bayesian-cognitive-modeling-practical-course?format=PB&isbn=9781107603578)
-
-7. [Betancourt: A Conceptual Introduction to Hamiltonian Monte Carlo](https://arxiv.org/abs/1701.02434)
-
-8. [Gelman, Carlin, and others: Bayesian Data Analysis](http://www.stat.columbia.edu/~gelman/book/)
-
-9. [Pearl, Glymour, Jewell: Causal Inference in Statistics: A Primer](https://www.wiley.com/en-us/Causal+Inference+in+Statistics%3A+A+Primer-p-9781119186847)
-
-10. [Pearl, Judea and MacKenzie, Dana: The Book of Why](https://www.basicbooks.com/titles/judea-pearl/the-book-of-why/9780465097616/)
-
-11. [Scott Cunningham: Causal Inference - the mixtapes](https://mixtape.scunning.com)
-
-A good book to understand most of the Julia constructs used in this book is:
-
-12. [Bogumił Kamiński: Julia for Data Analysis](https://www.manning.com/books/julia-for-data-analysis).
-
+Please open an [issue](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/issues) for problems or questions. Pull requests are welcome.

@@ -1,17 +1,18 @@
-using Documenter, RegressionAndOtherStoriesCmdStanPlutoSupport
+using RegressionAndOtherStoriesCmdStanPlutoSupport, Documenter
 
 makedocs(
-    modules = [RegressionAndOtherStoriesCmdStanPlutoSupport],
-    format = Documenter.HTML(; prettyurls = get(ENV, "CI", nothing) == "true"),
-    authors = "Rob J Goedman",
     sitename = "RegressionAndOtherStoriesCmdStanPlutoSupport.jl",
-    pages = Any["index.md"]
-    # strict = true,
-    # clean = true,
-    # checkdocs = :exports,
+    authors = "Rob Goedman and contributors.",
+    modules = [RegressionAndOtherStoriesCmdStanPlutoSupport],
+    checkdocs = :exports,
+    repo = Remotes.GitHub("RegressionAndOtherStoriesJulia", "RegressionAndOtherStoriesCmdStanPlutoSupport.jl"),
+    format = Documenter.HTML(prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
+    pages = ["Home" => "index.md", "Contents" => "contents.md", "Example" => "example.md",
+        "Functions" => "functions.md"],
 )
 
 deploydocs(
-    repo = "github.com/goedman/RegressionAndOtherStoriesCmdStanPlutoSupport.jl.git",
-    push_preview = true
+    repo = "github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl.git",
+    devbranch = "main",
+    push_preview = true,
 )

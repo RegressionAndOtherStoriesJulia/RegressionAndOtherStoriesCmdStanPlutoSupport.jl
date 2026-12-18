@@ -29,9 +29,13 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 
 * [Contents](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/contents/): what `using RegressionAndOtherStoriesCmdStanPlutoSupport` loads, the datasets, and what replaces StanSample.jl's functions;
 * [Example](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/example/): the election regression of ROS chapter 7 with Stan;
-* [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/functions/): the package's docstring; the functions themselves are documented with RegressionAndOtherStories.jl.
+* [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/functions/): `cmdstan_info`; the re-exported functions are documented with RegressionAndOtherStories.jl.
 
 ## Versions
+
+### Version 0.3.3
+
+1. Added `cmdstan_info()`: the package versions and the CmdStan installation in use, e.g. for a bug report.
 
 ### Version 0.3.2
 

@@ -5,6 +5,7 @@
 * Data (RegressionAndOtherStories.jl): `ros_datadir` and `arm_datadir`; see [Datasets](@ref). Also `jitter`.
 * Stan results (RegressionAndOtherStories.jl's CmdStan extension, active because CmdStan.jl is loaded): `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`, `loglik`.
 * General functions (RegressionAndOtherStories.jl, see its [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/) page): `model_summary`, `summary_value`, `link`, `lppd`, `waic`, `psisloo`, `pk_qualify`, `compare_posteriors`, `scale_df_cols!`, `getellipsepoints`, `notebook_layout`, `default_figure_resolution`, the Stan-style log mass functions, and, with Makie loaded, `trankplot` and `plot_chains`.
+* `cmdstan_info()`: the versions of RegressionAndOtherStories.jl, CmdStan.jl and this package, and the CmdStan installation in use (path and version), e.g. for a bug report.
 * Re-exported: CmdStan.jl, CSV, DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
   NamedArrays, KernelDensity, LaTeXStrings, Graphs, and the packages the notebooks used through earlier versions
   (CategoricalArrays, Dates, DataStructures, NamedTupleTools, OrderedCollections, DelimitedFiles, Unicode, MetaGraphs).

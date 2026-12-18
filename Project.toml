@@ -1,6 +1,6 @@
 name = "RegressionAndOtherStoriesCmdStanPlutoSupport"
 uuid = "75f9974e-8a76-4de3-8d22-6ceaf1e0b2f0"
-version = "0.3.2"
+version = "0.3.3"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]

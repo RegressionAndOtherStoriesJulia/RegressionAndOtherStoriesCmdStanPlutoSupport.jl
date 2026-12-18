@@ -9,6 +9,24 @@ using Test
         @test isdefined(RegressionAndOtherStoriesCmdStanPlutoSupport, f)
     end
 
+    @testset "cmdstan_info" begin
+        info = cmdstan_info()
+        @test info.regressionandotherstories >= v"2"
+        @test info.cmdstan_jl >= v"7"
+        @test info.support isa VersionNumber
+        if haskey(ENV, "CMDSTAN")
+            @test info.cmdstan_home == ENV["CMDSTAN"]
+            @test info.cmdstan_version isa VersionNumber
+        end
+        # Without any CmdStan location set
+        withenv("CMDSTAN" => nothing, "JULIA_CMDSTAN_HOME" => nothing, "CMDSTAN_HOME" => nothing) do
+            if CmdStan._CMDSTAN_HOME[] == ""
+                @test cmdstan_info().cmdstan_home === nothing
+                @test cmdstan_info().cmdstan_version === nothing
+            end
+        end
+    end
+
     if haskey(ENV, "CMDSTAN")
         hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
         m = StanModel("hibbs", "

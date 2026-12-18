@@ -23,7 +23,7 @@ Julia 1.11 or later. Sampling needs a [CmdStan](https://mc-stan.org/docs/cmdstan
 
 * [Contents](@ref): what `using RegressionAndOtherStoriesCmdStanPlutoSupport` loads, the datasets, and what replaces StanSample.jl's functions;
 * [Example](@ref): the election regression of ROS chapter 7 with Stan;
-* [Functions](@ref): the package's docstring; the functions themselves are documented with [RegressionAndOtherStories.jl](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/).
+* [Functions](@ref): `cmdstan_info`; the re-exported functions are documented with [RegressionAndOtherStories.jl](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/).
 
 ## License
 

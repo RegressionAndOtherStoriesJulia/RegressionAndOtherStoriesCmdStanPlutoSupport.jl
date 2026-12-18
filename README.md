@@ -33,6 +33,10 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 
 ## Versions
 
+### Version 0.3.2
+
+1. Documentation: a [docs site](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/stable/) with the contents, the datasets, coming from StanSample.jl and an example; the README is a summary. The code is unchanged.
+
 ### Version 0.3.1
 
 1. Allows MetaGraphs 0.9.

@@ -1,5 +1,9 @@
 # RegressionAndOtherStoriesCmdStanPlutoSupport.jl: versions
 
+## Version 0.4.0
+
+1. Breaking: uses RegressionAndOtherStories.jl v3, which no longer has `arm_datadir` and the datasets of Gelman and Hill's ARM book. They are in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). The code of this package is unchanged.
+
 ## Version 0.3.3
 
 1. Added `cmdstan_info()`: the package versions and the CmdStan installation in use, e.g. for a bug report.

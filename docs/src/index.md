@@ -1,6 +1,6 @@
 # RegressionAndOtherStoriesCmdStanPlutoSupport.jl
 
-The support package of the [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) notebooks, which work through *Regression and Other Stories* (ROS) and Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM) with Stan, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl), and [Pluto](https://plutojl.org). It is a thin wrapper: one `using` loads [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v2, the shared base of the three notebook projects (the datasets via `ros_datadir` and `arm_datadir`, summaries, model comparison, the plotting extension and the methods for Stan results), and CmdStan.jl.
+The support package of the [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) notebooks, which work through *Regression and Other Stories* (ROS) with Stan, through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl), and [Pluto](https://plutojl.org). It is a thin wrapper: one `using` loads [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) v3, the shared base of the three notebook projects (the datasets via `ros_datadir`, summaries, model comparison, the plotting extension and the methods for Stan results), and CmdStan.jl.
 
 ## Usage
 

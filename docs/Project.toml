@@ -7,4 +7,4 @@ RegressionAndOtherStoriesCmdStanPlutoSupport = {path = ".."}
 
 [compat]
 Documenter = "1"
-RegressionAndOtherStoriesCmdStanPlutoSupport = "0.3"
+RegressionAndOtherStoriesCmdStanPlutoSupport = "0.4"

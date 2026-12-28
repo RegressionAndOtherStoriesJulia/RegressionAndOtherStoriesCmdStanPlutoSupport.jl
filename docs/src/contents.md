@@ -2,7 +2,7 @@
 
 `using RegressionAndOtherStoriesCmdStanPlutoSupport` loads:
 
-* Data (RegressionAndOtherStories.jl): `ros_datadir` and `arm_datadir`; see [Datasets](@ref). Also `jitter`.
+* Data (RegressionAndOtherStories.jl): `ros_datadir`; see [Datasets](@ref). Also `jitter`.
 * Stan results (RegressionAndOtherStories.jl's CmdStan extension, active because CmdStan.jl is loaded): `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`, `loglik`.
 * General functions (RegressionAndOtherStories.jl, see its [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/) page): `model_summary`, `summary_value`, `link`, `lppd`, `waic`, `psisloo`, `pk_qualify`, `compare_posteriors`, `scale_df_cols!`, `getellipsepoints`, `notebook_layout`, `default_figure_resolution`, the Stan-style log mass functions, and, with Makie loaded, `trankplot` and `plot_chains`.
 * `cmdstan_info()`: the versions of RegressionAndOtherStories.jl, CmdStan.jl and this package, and the CmdStan installation in use (path and version), e.g. for a bug report.
@@ -15,7 +15,7 @@ CmdStan.jl and Distributions.jl both export `Laplace`, so write `CmdStan.Laplace
 ## Datasets
 
 The datasets are `.csv` files in RegressionAndOtherStories.jl's `data` directory: `ros_datadir("HDI", "hdi.csv")` is the path
-to `data/ROS/HDI/hdi.csv`, and `arm_datadir` does the same for `data/ARM`. Only the files the notebooks read are included.
+to `data/ROS/HDI/hdi.csv`. Only the files the notebooks read are included.
 
 Some were converted from the files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples); RegressionAndOtherStories.jl's
 `scripts` directory shows how.

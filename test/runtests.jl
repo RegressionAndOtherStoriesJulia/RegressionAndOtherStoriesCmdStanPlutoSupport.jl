@@ -3,7 +3,6 @@ using Test
 
 @testset "RegressionAndOtherStoriesCmdStanPlutoSupport" begin
     @test isfile(ros_datadir("ElectionsEconomy", "hibbs.csv"))
-    @test isfile(arm_datadir("radon", "radon.csv"))
     for f in (:posterior_df, :fit_summary, :model_summary, :summary_value, :jitter,
               :stan, :StanModel, :Sample, :categorical, :Date)
         @test isdefined(RegressionAndOtherStoriesCmdStanPlutoSupport, f)
@@ -11,7 +10,7 @@ using Test
 
     @testset "cmdstan_info" begin
         info = cmdstan_info()
-        @test info.regressionandotherstories >= v"2"
+        @test info.regressionandotherstories >= v"3"
         @test info.cmdstan_jl >= v"7"
         @test info.support isa VersionNumber
         if haskey(ENV, "CMDSTAN")

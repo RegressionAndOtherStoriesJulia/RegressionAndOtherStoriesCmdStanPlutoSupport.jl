@@ -1,6 +1,6 @@
 name = "RegressionAndOtherStoriesCmdStanPlutoSupport"
 uuid = "75f9974e-8a76-4de3-8d22-6ceaf1e0b2f0"
-version = "0.3.3"
+version = "0.4.0"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]
@@ -27,7 +27,7 @@ MetaGraphs = "0.7.2, 0.8, 0.9"
 NamedTupleTools = "0.14"
 OrderedCollections = "1.4.1"
 Reexport = "1.2.2"
-RegressionAndOtherStories = "2"
+RegressionAndOtherStories = "3"
 Test = "1"
 Unicode = "1"
 
